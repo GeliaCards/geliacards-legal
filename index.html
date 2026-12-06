@@ -3,7 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Gelia Cards — Collect &amp; Swap | Documentation légale</title>
+    <title>Gelia Cards — Collect &amp; Swap | Legal &amp; Privacy</title>
+    <script>
+      document.documentElement.classList.add('js-i18n');
+    </script>
     <style>
       :root {
         color-scheme: dark;
@@ -27,7 +30,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 24px;
+        padding: 20px;
       }
       main {
         width: 100%;
@@ -35,8 +38,16 @@
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: 20px;
-        padding: 32px;
+        padding: 28px;
         box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      }
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 14px;
       }
       .badge {
         display: inline-block;
@@ -46,15 +57,36 @@
         font-weight: 700;
         background: rgba(16, 185, 129, 0.14);
         color: #6ee7b7;
-        margin-bottom: 12px;
+      }
+      .lang-switch {
+        display: inline-flex;
+        gap: 4px;
+        padding: 3px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: rgba(15, 23, 42, 0.7);
+      }
+      .lang-btn {
+        border: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .lang-btn.is-active {
+        background: #4f46e5;
+        color: #ffffff;
       }
       h1 {
         margin: 0 0 8px;
-        font-size: 28px;
+        font-size: 26px;
         letter-spacing: -0.02em;
       }
       p {
-        margin: 0 0 24px;
+        margin: 0 0 22px;
         color: var(--muted);
         line-height: 1.6;
         font-size: 15px;
@@ -67,6 +99,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
         padding: 16px 18px;
         border-radius: 14px;
         text-decoration: none;
@@ -98,39 +131,131 @@
         font-size: 12px;
         color: var(--muted);
       }
+      .js-i18n [data-lang]:not(.is-active) {
+        display: none;
+      }
     </style>
   </head>
   <body>
     <main>
-      <span class="badge">com.geliacards.app</span>
-      <h1>Gelia Cards — Collect &amp; Swap</h1>
-      <p>
-        Application Android de suivi d'albums Panini, collections Pokémon TCG et gestion d'échanges
-        entre collectionneurs.
-      </p>
-
-      <div class="links">
-        <a class="btn" href="./privacy.html">
-          <span>
-            Politique de confidentialité
-            <span class="sub">Données collectées, hébergement, Scanner IA et droits RGPD</span>
-          </span>
-          <span>&rarr;</span>
-        </a>
-
-        <a class="btn danger" href="./delete-account.html">
-          <span>
-            Suppression de compte &amp; données
-            <span class="sub">Procédure de suppression immédiate dans l'application ou en ligne</span>
-          </span>
-          <span>&rarr;</span>
-        </a>
+      <div class="top-bar">
+        <span class="badge">com.geliacards.app</span>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+        </div>
       </div>
 
-      <footer>
-        Éditeur : Gelia Cards • Support :
-        <a href="mailto:geliacards@gmail.com" style="color: #93c5fd">geliacards@gmail.com</a>
-      </footer>
+      <h1>Gelia Cards — Collect &amp; Swap</h1>
+
+      <div data-lang="fr" class="is-active">
+        <p>
+          Application Android et Web de suivi d'albums Panini, collections Pokémon TCG et gestion
+          d'échanges entre collectionneurs.
+        </p>
+
+        <div class="links">
+          <a class="btn" href="./privacy.html" data-legal-link="privacy.html">
+            <span>
+              Politique de confidentialité
+              <span class="sub">Données collectées, hébergement, Scanner IA et droits RGPD</span>
+            </span>
+            <span>&rarr;</span>
+          </a>
+
+          <a class="btn danger" href="./delete-account.html" data-legal-link="delete-account.html">
+            <span>
+              Suppression de compte &amp; données
+              <span class="sub">Procédure de suppression immédiate dans l'application ou en ligne</span>
+            </span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <footer>
+          Éditeur : Gelia Cards • Support :
+          <a href="mailto:geliacards@gmail.com" style="color: #93c5fd">geliacards@gmail.com</a>
+        </footer>
+      </div>
+
+      <div data-lang="en">
+        <p>
+          Android and Web companion app for tracking Panini sticker albums, Pokémon TCG cards, and
+          swapping duplicates with fellow collectors.
+        </p>
+
+        <div class="links">
+          <a class="btn" href="./privacy.html" data-legal-link="privacy.html">
+            <span>
+              Privacy Policy
+              <span class="sub">Data collected, hosting, AI Scanner, and GDPR rights</span>
+            </span>
+            <span>&rarr;</span>
+          </a>
+
+          <a class="btn danger" href="./delete-account.html" data-legal-link="delete-account.html">
+            <span>
+              Account &amp; Data Deletion
+              <span class="sub">Immediate in-app or online account deletion procedure</span>
+            </span>
+            <span>&rarr;</span>
+          </a>
+        </div>
+
+        <footer>
+          Publisher: Gelia Cards • Support:
+          <a href="mailto:geliacards@gmail.com" style="color: #93c5fd">geliacards@gmail.com</a>
+        </footer>
+      </div>
     </main>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = 'gelia_legal_lang';
+        function resolveInitialLang() {
+          var params = new URLSearchParams(window.location.search);
+          var q = params.get('lang');
+          if (q === 'en' || q === 'fr') return q;
+          try {
+            var saved = window.localStorage.getItem(STORAGE_KEY);
+            if (saved === 'en' || saved === 'fr') return saved;
+          } catch (e) {}
+          var nav = (navigator.language || 'en').toLowerCase();
+          return nav.indexOf('fr') === 0 ? 'fr' : 'en';
+        }
+        function applyLang(lang, updateUrl) {
+          document.documentElement.lang = lang;
+          document.title =
+            lang === 'en'
+              ? 'Gelia Cards — Collect & Swap | Legal Documentation'
+              : 'Gelia Cards — Collect & Swap | Documentation légale';
+          document.querySelectorAll('[data-lang]').forEach(function (el) {
+            el.classList.toggle('is-active', el.getAttribute('data-lang') === lang);
+          });
+          document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+            var active = btn.getAttribute('data-lang-btn') === lang;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', String(active));
+          });
+          document.querySelectorAll('[data-legal-link]').forEach(function (link) {
+            link.setAttribute('href', './' + link.getAttribute('data-legal-link') + '?lang=' + lang);
+          });
+          try {
+            window.localStorage.setItem(STORAGE_KEY, lang);
+          } catch (e) {}
+          if (updateUrl && window.history && window.history.replaceState) {
+            var u = new URL(window.location.href);
+            u.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', u.toString());
+          }
+        }
+        document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyLang(btn.getAttribute('data-lang-btn'), true);
+          });
+        });
+        applyLang(resolveInitialLang(), false);
+      })();
+    </script>
   </body>
 </html>

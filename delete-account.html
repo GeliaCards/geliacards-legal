@@ -4,6 +4,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Suppression de compte — Gelia Cards (com.geliacards.app)</title>
+    <script>
+      document.documentElement.classList.add('js-i18n');
+    </script>
     <style>
       :root {
         color-scheme: dark;
@@ -24,7 +27,7 @@
         background: var(--bg);
         color: var(--text);
         line-height: 1.65;
-        padding: 28px 16px 56px;
+        padding: 24px 14px 52px;
       }
       .container {
         max-width: 780px;
@@ -32,13 +35,20 @@
         background: var(--card);
         border: 1px solid var(--border);
         border-radius: 20px;
-        padding: 32px;
+        padding: 28px;
+      }
+      .top-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-bottom: 20px;
       }
       nav {
         display: flex;
         flex-wrap: wrap;
         gap: 14px;
-        margin-bottom: 24px;
         font-size: 13px;
       }
       nav a {
@@ -49,15 +59,37 @@
       nav a:hover {
         text-decoration: underline;
       }
+      .lang-switch {
+        display: inline-flex;
+        gap: 4px;
+        padding: 3px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: rgba(15, 23, 42, 0.7);
+      }
+      .lang-btn {
+        border: 0;
+        background: transparent;
+        color: var(--soft);
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 7px;
+        cursor: pointer;
+      }
+      .lang-btn.is-active {
+        background: #4f46e5;
+        color: #ffffff;
+      }
       h1 {
         margin: 0 0 6px;
-        font-size: 26px;
+        font-size: 25px;
         color: var(--danger);
       }
       .meta {
         font-size: 13px;
         color: var(--soft);
-        margin-bottom: 24px;
+        margin-bottom: 22px;
       }
       h2 {
         margin: 26px 0 10px;
@@ -87,6 +119,10 @@
         margin: 18px 0;
         font-size: 14px;
       }
+      .table-wrap {
+        width: 100%;
+        overflow-x: auto;
+      }
       table {
         width: 100%;
         border-collapse: collapse;
@@ -102,104 +138,246 @@
       th {
         background: rgba(15, 23, 42, 0.7);
       }
+      .js-i18n [data-lang]:not(.is-active) {
+        display: none;
+      }
     </style>
   </head>
   <body>
     <main class="container">
-      <nav>
-        <a href="./index.html">&larr; Accueil Gelia Cards</a>
-        <a href="./privacy.html">Politique de confidentialité</a>
-      </nav>
+      <div class="top-bar">
+        <nav data-lang="fr" class="is-active">
+          <a href="./index.html" data-legal-link="index.html">&larr; Accueil Gelia Cards</a>
+          <a href="./privacy.html" data-legal-link="privacy.html">Politique de confidentialité</a>
+        </nav>
+        <nav data-lang="en">
+          <a href="./index.html" data-legal-link="index.html">&larr; Gelia Cards Home</a>
+          <a href="./privacy.html" data-legal-link="privacy.html">Privacy Policy</a>
+        </nav>
 
-      <h1>Suppression de compte &amp; des données — Gelia Cards</h1>
-      <p class="meta">
-        Application : <strong>Gelia Cards — Collect &amp; Swap</strong> (<code>com.geliacards.app</code>)
-        • Délai de rétention après confirmation : <strong>0 jour (suppression immédiate)</strong>
-      </p>
-
-      <h2>1. Supprimer votre compte directement dans l'application (recommandé)</h2>
-      <div class="steps">
-        <ol>
-          <li>Ouvrez l'application <strong>Gelia Cards</strong> sur votre appareil Android.</li>
-          <li>Accédez à l'onglet <strong>Profil</strong> (page d'accueil ou barre de navigation).</li>
-          <li>Faites défiler jusqu'à la section <strong>Zone sensible</strong>.</li>
-          <li>
-            Appuyez sur <strong>Supprimer définitivement mon compte</strong>.
-          </li>
-          <li>
-            Choisissez si vous souhaitez également effacer vos collections locales sur cet appareil,
-            saisissez le mot <code>SUPPRIMER</code>, puis validez en appuyant sur
-            <strong>Confirmer la suppression</strong>.
-          </li>
-        </ol>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang-btn="fr">FR</button>
+          <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
+        </div>
       </div>
 
-      <div class="warning">
-        <strong>Effacement immédiat et irréversible :</strong> dès la confirmation, vos sessions sont
-        révoquées et toutes vos données serveur sont supprimées instantanément sans période de
-        rétention cachée.
+      <div data-lang="fr" class="is-active">
+        <h1>Suppression de compte &amp; des données — Gelia Cards</h1>
+        <p class="meta">
+          Application : <strong>Gelia Cards — Collect &amp; Swap</strong> (<code>com.geliacards.app</code>)
+          • Délai de rétention après confirmation : <strong>0 jour (suppression immédiate)</strong>
+          • Mise à jour : 6 décembre 2026
+        </p>
+
+        <h2>1. Supprimer votre compte directement dans l'application (recommandé)</h2>
+        <div class="steps">
+          <ol>
+            <li>Ouvrez l'application <strong>Gelia Cards</strong> sur votre appareil Android ou Web.</li>
+            <li>Accédez à l'onglet <strong>Profil</strong> (page d'accueil ou barre de navigation).</li>
+            <li>Faites défiler jusqu'à la section <strong>Zone sensible</strong>.</li>
+            <li>
+              Appuyez sur <strong>Supprimer définitivement mon compte</strong>.
+            </li>
+            <li>
+              Choisissez si vous souhaitez également effacer vos collections locales sur cet appareil,
+              saisissez le mot <code>SUPPRIMER</code> (ou <code>DELETE</code>), puis validez en
+              appuyant sur <strong>Confirmer la suppression</strong>.
+            </li>
+          </ol>
+        </div>
+
+        <div class="warning">
+          <strong>Effacement immédiat et irréversible :</strong> dès la confirmation, vos sessions sont
+          révoquées et toutes vos données serveur sont supprimées instantanément sans période de
+          rétention cachée.
+        </div>
+
+        <h2>2. Données supprimées vs données conservées</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Donnée</th>
+                <th>Action effectuée</th>
+                <th>Conservation résiduelle</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Compte d'authentification (e-mail, identifiant, jetons)</td>
+                <td>Supprimé définitivement de Supabase Auth</td>
+                <td>Aucune (0 jour)</td>
+              </tr>
+              <tr>
+                <td>Profil utilisateur (<code>user_profiles</code>, pseudo)</td>
+                <td>Supprimé définitivement</td>
+                <td>Aucune (0 jour)</td>
+              </tr>
+              <tr>
+                <td>Collections synchronisées (<code>user_cloud_collections</code>)</td>
+                <td>Supprimées définitivement</td>
+                <td>Aucune (0 jour)</td>
+              </tr>
+              <tr>
+                <td>Propositions d'échanges &amp; messages associés</td>
+                <td>Supprimés définitivement</td>
+                <td>Aucune (0 jour)</td>
+              </tr>
+              <tr>
+                <td>Demandes d'albums &amp; compteurs Scanner IA</td>
+                <td>Supprimés définitivement</td>
+                <td>Aucune (0 jour)</td>
+              </tr>
+              <tr>
+                <td>Collections locales sur votre téléphone</td>
+                <td>Supprimées si l'option est cochée (ou lors de la désinstallation)</td>
+                <td>Uniquement sur votre appareil si décochée</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Vous avez déjà désinstallé l'application ?</h2>
+        <p>
+          Si vous avez désinstallé Gelia Cards et ne souhaitez pas réinstaller l'application pour
+          utiliser le bouton intégré, vous pouvez réinstaller temporairement l'application et vous
+          connecter pour effectuer la suppression en 1 minute, ou envoyer une demande manuelle de
+          suppression par e-mail en indiquant l'adresse associée à votre compte :
+          <a href="mailto:geliacards@gmail.com" style="color: #93c5fd">geliacards@gmail.com</a>.
+        </p>
       </div>
 
-      <h2>2. Données supprimées vs données conservées</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Donnée</th>
-            <th>Action effectuée</th>
-            <th>Conservation résiduelle</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Compte d'authentification (e-mail, identifiant, jetons)</td>
-            <td>Supprimé définitivement de Supabase Auth</td>
-            <td>Aucune (0 jour)</td>
-          </tr>
-          <tr>
-            <td>Profil utilisateur (<code>user_profiles</code>, pseudo)</td>
-            <td>Supprimé définitivement</td>
-            <td>Aucune (0 jour)</td>
-          </tr>
-          <tr>
-            <td>Collections synchronisées (<code>user_cloud_collections</code>)</td>
-            <td>Supprimées définitivement</td>
-            <td>Aucune (0 jour)</td>
-          </tr>
-          <tr>
-            <td>Propositions d'échanges &amp; messages associés</td>
-            <td>Supprimés définitivement</td>
-            <td>Aucune (0 jour)</td>
-          </tr>
-          <tr>
-            <td>Demandes d'albums &amp; compteurs Scanner IA</td>
-            <td>Supprimés définitivement</td>
-            <td>Aucune (0 jour)</td>
-          </tr>
-          <tr>
-            <td>Collections locales sur votre téléphone</td>
-            <td>Supprimées si l'option est cochée (ou lors de la désinstallation)</td>
-            <td>Uniquement sur votre appareil si décochée</td>
-          </tr>
-        </tbody>
-      </table>
+      <div data-lang="en">
+        <h1>Account &amp; Data Deletion — Gelia Cards</h1>
+        <p class="meta">
+          App: <strong>Gelia Cards — Collect &amp; Swap</strong> (<code>com.geliacards.app</code>)
+          • Retention after confirmation: <strong>0 days (immediate deletion)</strong>
+          • Updated: December 6, 2026
+        </p>
 
-      <h2>3. Vous avez déjà désinstallé l'application ?</h2>
-      <p>
-        Si vous avez désinstallé Gelia Cards et ne souhaitez pas réinstaller l'application pour
-        utiliser le bouton intégré, vous pouvez réinstaller temporairement l'application et vous
-        connecter pour effectuer la suppression en 1 minute, ou envoyer une demande manuelle de
-        suppression par e-mail en indiquant l'adresse associée à votre compte :
-        <a href="mailto:geliacards@gmail.com" style="color: #93c5fd">geliacards@gmail.com</a>.
-      </p>
+        <h2>1. Delete your account directly inside the app (recommended)</h2>
+        <div class="steps">
+          <ol>
+            <li>Open the <strong>Gelia Cards</strong> app on your Android or Web device.</li>
+            <li>Go to the <strong>Profile</strong> tab from the navigation bar.</li>
+            <li>Scroll down to the <strong>Sensitive Zone</strong> section.</li>
+            <li>Tap <strong>Permanently delete my account</strong>.</li>
+            <li>
+              Choose whether to also erase local collections on your device, type
+              <code>DELETE</code> (or <code>SUPPRIMER</code>), and tap
+              <strong>Confirm deletion</strong>.
+            </li>
+          </ol>
+        </div>
 
-      <hr style="border: 0; border-top: 1px solid rgba(148, 163, 184, 0.2); margin: 28px 0" />
-      <p style="font-size: 13px; color: var(--soft)">
-        <strong>English note (Google Play):</strong> Open <em>Gelia Cards &rarr; Profile &rarr;
-        Sensitive Zone &rarr; Delete account</em>, type <code>SUPPRIMER</code>, and confirm. All
-        server-side account data (auth user, profile, cloud collections, trade proposals, messages,
-        and album requests) is permanently erased immediately with 0-day retention. Support email:
-        <a href="mailto:geliacards@gmail.com" style="color: #93c5fd">geliacards@gmail.com</a>.
-      </p>
+        <div class="warning">
+          <strong>Immediate and irreversible erasure:</strong> upon confirmation, your sessions are
+          revoked and all server-side account data is permanently deleted immediately with no hidden
+          retention period.
+        </div>
+
+        <h2>2. Deleted Data vs. Retained Data</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data</th>
+                <th>Action Taken</th>
+                <th>Remaining Retention</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Authentication account (email, user ID, tokens)</td>
+                <td>Permanently deleted from Supabase Auth</td>
+                <td>None (0 days)</td>
+              </tr>
+              <tr>
+                <td>User profile (<code>user_profiles</code>, username)</td>
+                <td>Permanently deleted</td>
+                <td>None (0 days)</td>
+              </tr>
+              <tr>
+                <td>Synced collections (<code>user_cloud_collections</code>)</td>
+                <td>Permanently deleted</td>
+                <td>None (0 days)</td>
+              </tr>
+              <tr>
+                <td>Trade proposals &amp; chat messages</td>
+                <td>Permanently deleted</td>
+                <td>None (0 days)</td>
+              </tr>
+              <tr>
+                <td>Album requests &amp; AI Scanner usage logs</td>
+                <td>Permanently deleted</td>
+                <td>None (0 days)</td>
+              </tr>
+              <tr>
+                <td>Local collections stored on your phone</td>
+                <td>Erased if the option is checked (or on uninstall)</td>
+                <td>On your device only if unchecked</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>3. Already uninstalled the app?</h2>
+        <p>
+          If you have uninstalled Gelia Cards and prefer not to reinstall it for 1-minute in-app
+          deletion, you can send a manual deletion request from the email address linked to your
+          account to
+          <a href="mailto:geliacards@gmail.com" style="color: #93c5fd">geliacards@gmail.com</a>.
+        </p>
+      </div>
     </main>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = 'gelia_legal_lang';
+        function resolveInitialLang() {
+          var params = new URLSearchParams(window.location.search);
+          var q = params.get('lang');
+          if (q === 'en' || q === 'fr') return q;
+          try {
+            var saved = window.localStorage.getItem(STORAGE_KEY);
+            if (saved === 'en' || saved === 'fr') return saved;
+          } catch (e) {}
+          var nav = (navigator.language || 'en').toLowerCase();
+          return nav.indexOf('fr') === 0 ? 'fr' : 'en';
+        }
+        function applyLang(lang, updateUrl) {
+          document.documentElement.lang = lang;
+          document.title =
+            lang === 'en'
+              ? 'Account & Data Deletion — Gelia Cards (com.geliacards.app)'
+              : 'Suppression de compte — Gelia Cards (com.geliacards.app)';
+          document.querySelectorAll('[data-lang]').forEach(function (el) {
+            el.classList.toggle('is-active', el.getAttribute('data-lang') === lang);
+          });
+          document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+            var active = btn.getAttribute('data-lang-btn') === lang;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-pressed', String(active));
+          });
+          document.querySelectorAll('[data-legal-link]').forEach(function (link) {
+            link.setAttribute('href', './' + link.getAttribute('data-legal-link') + '?lang=' + lang);
+          });
+          try {
+            window.localStorage.setItem(STORAGE_KEY, lang);
+          } catch (e) {}
+          if (updateUrl && window.history && window.history.replaceState) {
+            var u = new URL(window.location.href);
+            u.searchParams.set('lang', lang);
+            window.history.replaceState(null, '', u.toString());
+          }
+        }
+        document.querySelectorAll('[data-lang-btn]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyLang(btn.getAttribute('data-lang-btn'), true);
+          });
+        });
+        applyLang(resolveInitialLang(), false);
+      })();
+    </script>
   </body>
 </html>
